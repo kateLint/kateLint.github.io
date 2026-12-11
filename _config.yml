@@ -1,1 +1,5 @@
 theme: jekyll-theme-minimal
+title: Keren Lint
+description: Apps by Keren Lint
+include:
+  - app-ads.txt
