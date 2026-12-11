@@ -1,0 +1,7 @@
+# app-ads.txt for Presswise
+# 1. Publisher ID pub-1548167045141434 is the number in your AdMob app IDs (ca-app-pub-1548167045141434~...).
+#    You can double-check it in AdMob > Settings > Account information.
+# 2. Host this file at the root of the developer website you list in Play Console and App Store Connect,
+#    e.g. https://[YOUR DOMAIN]/app-ads.txt
+# 3. In AdMob, open Apps > View all apps > app-ads.txt and verify.
+google.com, pub-1548167045141434, DIRECT, f08c47fec0942fa0
