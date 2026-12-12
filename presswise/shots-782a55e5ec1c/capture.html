@@ -95,6 +95,16 @@ html,body{margin:0;padding:0;overflow:hidden;background:#07111f}
       else if (op === 'wait') { await sleep(Number(arg)); }
       else if (op === 'freeze') { f.contentWindow.__freeze(); }
       else if (op === 'thaw') { f.contentWindow.__thaw(); }
+      else if (op === 'flatblur') {
+        const d = f.contentDocument;
+        for (const o of d.querySelectorAll('.overlay, .run-success-overlay')) {
+          const r = getComputedStyle(o).backdropFilter;
+          const m = /blur\(([^)]+)\)/.exec(r || '');
+          o.style.backdropFilter = 'none';
+          let sib = o.previousElementSibling;
+          while (sib) { if (m) sib.style.filter = 'blur(' + m[1] + ')'; sib = sib.previousElementSibling; }
+        }
+      }
       else throw new Error('unknown op ' + op);
     }
   }
