@@ -25,6 +25,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:#07111f}
 
   function install(w) {
     if (w.__freeze) return;
+    w.addEventListener('keydown', (e) => window.__nextTile(e), true);
     const perf = w.performance, realNow = perf.now.bind(perf), realRaf = w.requestAnimationFrame.bind(w);
     let offset = 0, frozenAt = null, held = [];
     perf.now = () => (frozenAt !== null ? frozenAt : realNow() - offset);
@@ -102,6 +103,10 @@ html,body{margin:0;padding:0;overflow:hidden;background:#07111f}
     const p = new URLSearchParams(location.hash.slice(1));
     for (const k of ['w', 'h', 's', 'x', 'y']) if (p.has(k)) cfg[k] = Number(p.get(k));
     layout();
+    if (p.has('tiles')) {
+      tiles = p.get('tiles').split(';').map((t) => t.split(',').map(Number));
+      tileIndex = 0; [cfg.x, cfg.y] = tiles[0]; layout();
+    }
     const run = p.get('run');
     const id = p.get('id');
     if (run && id && id !== lastRun) {
@@ -113,6 +118,18 @@ html,body{margin:0;padding:0;overflow:hidden;background:#07111f}
     }
   }
 
+  let tiles = [], tileIndex = 0;
+  function nextTile(e) {
+    if (e.key !== 'n' && e.key !== 'N') return;
+    e.preventDefault(); e.stopPropagation();
+    if (!tiles.length) return;
+    tileIndex = (tileIndex + 1) % tiles.length;
+    [cfg.x, cfg.y] = tiles[tileIndex];
+    layout();
+    say('tile ' + tileIndex + ' at ' + cfg.x + ',' + cfg.y);
+  }
+  window.__nextTile = nextTile;
+  window.addEventListener('keydown', nextTile, true);
   window.addEventListener('hashchange', onHash);
   loaded().then(() => { onHash(); });
   layout();
