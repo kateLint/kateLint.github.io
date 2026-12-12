@@ -21,6 +21,7 @@ html,body{margin:0;padding:0;overflow:hidden;background:#07111f}
     f.style.width = cfg.w + 'px';
     f.style.height = cfg.h + 'px';
     f.style.transform = `translate(${-cfg.x}px, ${-cfg.y}px) scale(${cfg.s})`;
+    const se = document.scrollingElement; se.scrollTop = 0; se.scrollLeft = 0;
   }
 
   function install(w) {
