@@ -95,6 +95,15 @@ html,body{margin:0;padding:0;overflow:hidden;background:#07111f}
       else if (op === 'wait') { await sleep(Number(arg)); }
       else if (op === 'freeze') { f.contentWindow.__freeze(); }
       else if (op === 'thaw') { f.contentWindow.__thaw(); }
+      else if (op === 'hidebars') {
+        const st = f.contentDocument.createElement('style');
+        st.textContent = '*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}';
+        f.contentDocument.head.appendChild(st);
+      }
+      else if (op === 'scroll') {
+        const se = f.contentDocument.scrollingElement;
+        se.scrollTop = arg === 'max' ? se.scrollHeight : Number(arg);
+      }
       else if (op === 'flatblur') {
         const d = f.contentDocument;
         for (const o of d.querySelectorAll('.overlay, .run-success-overlay')) {
